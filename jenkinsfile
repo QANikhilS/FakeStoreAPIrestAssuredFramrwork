@@ -1,0 +1,20 @@
+pipeline {
+     agent any 
+         stages {
+            stage ('Checkout code') {
+                step {
+                   git branch : 'master'
+                     URL : ''
+                     }
+            stage ('Run Tests') {
+               step {
+                 bat 'mvn clean test'
+               }
+             }
+           }
+   post {
+      always {
+         junit 'target/surefire-reports/.xml'
+         }
+      }  
+  }        
